@@ -4,136 +4,589 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<title>HustleHub Namibia</title>
+<meta name="theme-color" content="#081322">
+<meta name="description" content="NAMILINK Namibia - Connect with local businesses, discover products, services and opportunities.">
+<title>NAMILINK Namibia | Connect. Discover. Grow.</title>
+
 <style>
+:root {
+  --bg:#081322;
+  --panel:#101D31;
+  --panel2:#172943;
+  --cyan:#39D5FF;
+  --orange:#FF982B;
+  --white:#F7F9FF;
+  --muted:#A2B1C7;
+  --border:rgba(255,255,255,.09);
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#172033}
-header{background:#101827;color:white;padding:22px 18px}
-nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.logo{font-size:24px;font-weight:800;color:#ff9d27}
-nav a{color:white;text-decoration:none;font-size:13px}
-.hero{padding:45px 20px;background:#17263c;color:white}
-.hero h1{font-size:36px;margin:0 0 12px}
-.hero span{color:#ff9d27}
-.hero p{color:#d4dbea;line-height:1.6}
-input,select,textarea{width:100%;padding:13px;border:1px solid #ccd3df;border-radius:9px;margin:7px 0;font-size:15px}
-button{background:#ff9d27;color:#172033;border:0;padding:13px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
-section{padding:22px 17px}
-h2{font-size:22px}
-.categories{display:flex;gap:9px;flex-wrap:wrap}
-.categories button{background:white;border:1px solid #ddd;padding:10px}
-.categories button.active{background:#17263c;color:white}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
-.card{background:white;border-radius:12px;padding:14px;box-shadow:0 2px 8px #0000000c}
-.card .emoji{font-size:35px}
-.card h3{font-size:16px}
-.price{color:#d97706;font-weight:bold}
-small{color:#687386}
-form{background:white;padding:17px;border-radius:12px}
-footer{background:#101827;color:#ddd;padding:25px;text-align:center}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--white);
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,92%);margin:auto}
+
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(8,19,34,.96);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  min-height:75px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font-size:21px;font-weight:900;letter-spacing:-1px;
+}
+.logo-icon{
+  width:40px;height:40px;border-radius:12px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--cyan),#168ab6);
+  color:#081322;font-size:24px;font-weight:900;
+}
+.logo span{color:var(--cyan)}
+.nav-links{
+  display:flex;gap:24px;align-items:center;
+  color:#C6D3E6;font-size:13px;
+}
+.nav-links a:hover{color:var(--cyan)}
+.btn{
+  display:inline-flex;justify-content:center;align-items:center;
+  padding:13px 19px;border-radius:9px;
+  border:0;font-weight:800;transition:.2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.primary{background:var(--cyan);color:#071522}
+.secondary{
+  background:var(--panel2);color:white;
+  border:1px solid var(--border);
+}
+.menu-btn{
+  display:none;background:var(--panel);
+  border:1px solid var(--border);
+  color:white;padding:9px 12px;border-radius:8px;
+}
+
+.hero{
+  padding:90px 0 80px;
+  background:
+    radial-gradient(ellipse at 85% 30%,rgba(57,213,255,.15),transparent 38%),
+    radial-gradient(ellipse at 15% 80%,rgba(255,152,43,.12),transparent 38%);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;
+  align-items:center;gap:40px;
+}
+.tag{
+  display:inline-block;padding:8px 13px;
+  border:1px solid rgba(57,213,255,.35);
+  background:rgba(57,213,255,.08);
+  color:var(--cyan);border-radius:30px;
+  font-size:11px;font-weight:bold;letter-spacing:1px;
+}
+.hero h1{
+  font-size:clamp(42px,6vw,70px);
+  line-height:1.05;letter-spacing:-3px;margin:22px 0;
+}
+.gradient-text{
+  background:linear-gradient(90deg,var(--cyan),var(--orange));
+  background-clip:text;-webkit-background-clip:text;
+  color:transparent;
+}
+.hero p{
+  color:var(--muted);font-size:16px;
+  line-height:1.8;max-width:520px;
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-visual{
+  background:linear-gradient(145deg,#18314f,#101b30);
+  border:1px solid rgba(57,213,255,.25);
+  border-radius:24px;padding:25px;
+  box-shadow:0 20px 70px #0005;
+}
+.visual-top,.visual-bottom{
+  display:flex;justify-content:space-between;
+  gap:10px;color:var(--muted);font-size:12px;
+}
+.visual-symbol{
+  width:155px;height:155px;margin:35px auto;
+  border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#fff,var(--cyan) 35%,#08759b 80%);
+  box-shadow:0 0 60px #39d5ff55;
+  color:#081322;font-size:68px;font-weight:900;
+}
+.visual-bottom{
+  border-top:1px solid var(--border);
+  padding-top:18px;color:#d5e1f0;
+}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin-top:35px;max-width:480px;
+}
+.stat strong{display:block;color:var(--cyan);font-size:22px}
+.stat small{color:var(--muted)}
+
+section{padding:65px 0}
+.heading{margin-bottom:26px}
+.heading h2{font-size:30px;letter-spacing:-1px;margin:0 0 8px}
+.heading p{color:var(--muted);font-size:14px;margin:0}
+
+.categories{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:13px;
+}
+.category{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:14px;padding:20px 8px;
+  color:white;text-align:center;transition:.2s;
+}
+.category:hover,.category.active{
+  border-color:var(--cyan);background:var(--panel2);
+  transform:translateY(-3px);
+}
+.category span{display:block;font-size:28px;margin-bottom:10px}
+.category strong{font-size:12px}
+
+.market-tools{display:flex;gap:12px;margin-bottom:22px}
+.search{flex:1;min-width:0}
+.search input{
+  width:100%;padding:15px;background:var(--panel);
+  border:1px solid var(--border);border-radius:10px;
+  color:white;outline:none;
+}
+.market-tools select{
+  background:var(--panel);color:white;
+  border:1px solid var(--border);border-radius:10px;padding:12px;
+}
+.listings{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+}
+.product{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:15px;overflow:hidden;transition:.2s;
+}
+.product:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.product-image{
+  min-height:135px;display:grid;place-items:center;
+  font-size:53px;background:linear-gradient(140deg,#1b3453,#142138);
+}
+.product-info{padding:15px}
+.label{
+  display:inline-block;background:#19344c;
+  color:var(--cyan);font-size:10px;
+  padding:5px 8px;border-radius:5px;
+}
+.product h3{font-size:15px;margin:10px 0}
+.price{font-size:17px;color:var(--orange);font-weight:900}
+.location{font-size:12px;color:var(--muted);margin-top:9px}
+.empty{
+  grid-column:1/-1;padding:30px;text-align:center;
+  background:var(--panel);color:var(--muted);border-radius:12px;
+}
+
+.sell-panel{
+  display:grid;grid-template-columns:1fr 1fr;gap:35px;
+  padding:32px;border-radius:20px;
+  background:linear-gradient(130deg,#172c49,#101a2d);
+  border:1px solid var(--border);
+}
+.sell-panel h2{font-size:30px}
+.sell-panel p{color:var(--muted);line-height:1.8;font-size:14px}
+.form{display:grid;gap:13px}
+.field label{display:block;font-size:12px;margin-bottom:7px;color:#cad6e6}
+.field input,.field select,.field textarea{
+  width:100%;padding:13px;border-radius:9px;
+  border:1px solid var(--border);
+  background:#0a1729;color:white;outline:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan)}
+.field textarea{min-height:90px;resize:vertical}
+.notice{font-size:11px;color:var(--muted);line-height:1.6}
+
+.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.about-card{
+  padding:23px;border-radius:14px;
+  background:var(--panel);border:1px solid var(--border);
+}
+.about-card .emoji{font-size:29px}
+.about-card h3{font-size:16px}
+.about-card p{color:var(--muted);font-size:13px;line-height:1.7}
+
+.cta{
+  text-align:center;
+  background:radial-gradient(ellipse at center,#39d5ff15,transparent 65%);
+  padding:70px 15px;
+}
+.cta h2{font-size:clamp(30px,5vw,45px)}
+.cta p{color:var(--muted);margin-bottom:25px}
+
+footer{
+  border-top:1px solid var(--border);
+  padding:35px 0;color:var(--muted);font-size:12px;
+}
+.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media(max-width:850px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{max-width:500px}
+  .categories{grid-template-columns:repeat(3,1fr)}
+  .listings{grid-template-columns:repeat(2,1fr)}
+  .sell-panel{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .menu-btn{display:block}
+  .desktop-cta{display:none}
+  .nav-links{
+    display:none;position:absolute;top:74px;left:0;right:0;
+    background:#0c192b;padding:22px;
+    flex-direction:column;align-items:stretch;
+    border-bottom:1px solid var(--border);
+  }
+  .nav-links.open{display:flex}
+  .hero{padding:60px 0}
+  .hero h1{letter-spacing:-2px}
+  .market-tools{flex-direction:column}
+  .section-heading{align-items:start}
+  .sell-panel{padding:21px}
+}
+@media(max-width:370px){
+  .listings{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<nav>
-<div class="logo">HustleHub.</div>
-<a href="#market">Marketplace</a>
-<a href="#sell">Sell</a>
-<a href="#about">About</a>
-</nav>
+<div class="container nav">
+  <a href="#home" class="logo">
+    <div class="logo-icon">N</div>
+    NAMI<span>LINK</span>
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  <nav class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#market">Marketplace</a>
+    <a href="#about">About</a>
+    <a href="#sell">Sell with us</a>
+  </nav>
+  <a href="#sell" class="btn primary desktop-cta">Get started ↗</a>
+</div>
 </header>
 
-<div class="hero">
-<h1>Your hustle.<br><span>Your marketplace.</span></h1>
-<p>Discover products, services and opportunities across Namibia.</p>
-<button onclick="document.querySelector('#market').scrollIntoView()">Explore marketplace</button>
+<main>
+<section class="hero" id="home">
+<div class="container hero-grid">
+  <div>
+    <span class="tag">🇳🇦 NAMIBIA'S DIGITAL CONNECTION</span>
+    <h1>Connect.<br><span class="gradient-text">Discover. Grow.</span></h1>
+    <p>
+      Discover products, connect with local businesses,
+      find services and explore opportunities across Namibia.
+      Your next connection starts here.
+    </p>
+    <div class="hero-actions">
+      <a href="#market" class="btn primary">Explore marketplace →</a>
+      <a href="#sell" class="btn secondary">Start selling</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>01</strong><small>Local marketplace</small></div>
+      <div class="stat"><strong>24/7</strong><small>Browse anytime</small></div>
+      <div class="stat"><strong>∞</strong><small>New possibilities</small></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="visual-top"><span>NAMILINK / NAMIBIA</span><span>● ONLINE DEMO</span></div>
+    <div class="visual-symbol">N</div>
+    <div class="visual-bottom"><span>Connect locally</span><span>Grow together ↗</span></div>
+  </div>
 </div>
+</section>
+
+<section id="categories">
+<div class="container">
+  <div class="heading">
+    <h2>Explore categories</h2>
+    <p>Everything you need, connected in one place.</p>
+  </div>
+  <div class="categories">
+    <button class="category active" data-category="All"><span>🌐</span><strong>All</strong></button>
+    <button class="category" data-category="Electronics"><span>💻</span><strong>Electronics</strong></button>
+    <button class="category" data-category="Fashion"><span>👟</span><strong>Fashion</strong></button>
+    <button class="category" data-category="Home"><span>🏠</span><strong>Home</strong></button>
+    <button class="category" data-category="Services"><span>🛠️</span><strong>Services</strong></button>
+    <button class="category" data-category="Jobs"><span>💼</span><strong>Jobs</strong></button>
+  </div>
+</div>
+</section>
 
 <section id="market">
-<h2>Find what you need</h2>
-<input id="search" placeholder="Search products and services..." oninput="render()">
-<div class="categories" id="categories">
-<button class="active" onclick="filter('All',this)">All</button>
-<button onclick="filter('Electronics',this)">Electronics</button>
-<button onclick="filter('Fashion',this)">Fashion</button>
-<button onclick="filter('Services',this)">Services</button>
-<button onclick="filter('Jobs',this)">Jobs</button>
+<div class="container">
+  <div class="heading">
+    <h2>Discover NAMILINK</h2>
+    <p>Browse demonstration products, services and opportunities.</p>
+  </div>
+  <div class="market-tools">
+    <div class="search">
+      <input id="search" type="search" placeholder="Search products, services or towns..." aria-label="Search listings">
+    </div>
+    <select id="sort" aria-label="Sort listings">
+      <option value="default">Featured</option>
+      <option value="low">Price: Low to high</option>
+      <option value="high">Price: High to low</option>
+    </select>
+  </div>
+  <div class="listings" id="listings"></div>
 </div>
-<h2>Featured listings</h2>
-<div class="grid" id="listings"></div>
 </section>
 
 <section id="sell">
-<h2>List your hustle</h2>
-<p>Showcase your product or service. This demo stores listings only in this browser.</p>
-<form id="listingForm">
-<input id="title" placeholder="Listing title" required>
-<input id="price" placeholder="Price (N$)" required>
-<select id="category">
-<option>Electronics</option><option>Fashion</option>
-<option>Services</option><option>Jobs</option>
-</select>
-<input id="location" placeholder="Town or region" required>
-<textarea id="description" placeholder="Describe your listing"></textarea>
-<button type="submit">Add demo listing</button>
-</form>
-<p id="message"></p>
+<div class="container">
+  <div class="sell-panel">
+    <div>
+      <span class="tag">YOUR OPPORTUNITY STARTS HERE</span>
+      <h2>Showcase what you offer.</h2>
+      <p>
+        NAMILINK is designed to connect local businesses,
+        entrepreneurs and people searching for opportunities
+        throughout Namibia.
+      </p>
+      <p>Try adding a demonstration listing.</p>
+    </div>
+    <form class="form" id="listingForm">
+      <div class="field">
+        <label for="title">Listing title</label>
+        <input id="title" required maxlength="60" placeholder="What are you offering?">
+      </div>
+      <div class="field">
+        <label for="price">Price (N$)</label>
+        <input id="price" type="number" min="0" step="0.01" required placeholder="Example: 250">
+      </div>
+      <div class="field">
+        <label for="categoryInput">Category</label>
+        <select id="categoryInput">
+          <option>Electronics</option>
+          <option>Fashion</option>
+          <option>Home</option>
+          <option>Services</option>
+          <option>Jobs</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="location">Town or region</label>
+        <input id="location" maxlength="50" required placeholder="Example: Windhoek">
+      </div>
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea id="description" maxlength="300" placeholder="Describe your listing"></textarea>
+      </div>
+      <button type="submit" class="btn primary">Add demo listing ↗</button>
+      <p class="notice" id="formMessage" aria-live="polite">
+        Demo only: your listing stays in this browser session.
+      </p>
+    </form>
+  </div>
+</div>
 </section>
 
 <section id="about">
-<h2>About HustleHub</h2>
-<p>HustleHub Namibia is a marketplace concept designed to connect local sellers, service providers and people looking for opportunities.</p>
+<div class="container">
+  <div class="heading">
+    <h2>One connection. Many possibilities.</h2>
+    <p>Built around local discovery and opportunity.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-card">
+      <span class="emoji">🇳🇦</span>
+      <h3>Made for Namibia</h3>
+      <p>A digital marketplace concept focused on Namibian communities and businesses.</p>
+    </div>
+    <div class="about-card">
+      <span class="emoji">🚀</span>
+      <h3>Built for growth</h3>
+      <p>A place for entrepreneurs and businesses to showcase their ideas.</p>
+    </div>
+    <div class="about-card">
+      <span class="emoji">🔎</span>
+      <h3>Easy discovery</h3>
+      <p>Explore categories and find products, services and opportunities.</p>
+    </div>
+  </div>
+</div>
 </section>
 
+<section class="cta">
+<div class="container">
+  <span class="tag">YOUR NEXT CONNECTION STARTS HERE</span>
+  <h2>Think bigger. <span class="gradient-text">Connect better.</span></h2>
+  <p>Discover what's possible with NAMILINK Namibia.</p>
+  <a href="#market" class="btn primary">Explore NAMILINK →</a>
+</div>
+</section>
+</main>
+
 <footer>
-<div class="logo">HustleHub Namibia</div>
-<p>Your hustle. Your marketplace.</p>
-<small>Demo website. Sample listings are fictional.</small>
+<div class="container footer-row">
+  <div>
+    <div class="logo">NAMI<span>LINK</span></div>
+    <p>Your connection to local opportunities.</p>
+  </div>
+  <div>© <span id="year"></span> NAMILINK Namibia</div>
+</div>
+<div class="container notice">
+  Demonstration website. Sample listings are fictional.
+  Submitted listings are only stored in this browser session.
+  No customer accounts, public submissions or payments are enabled.
+</div>
 </footer>
 
 <script>
-const items=[
-{title:"Wireless headphones",price:"N$450",category:"Electronics",location:"Windhoek",emoji:"🎧"},
-{title:"Casual sneakers",price:"N$650",category:"Fashion",location:"Swakopmund",emoji:"👟"},
-{title:"Graphic design service",price:"N$200",category:"Services",location:"Windhoek",emoji:"🎨"},
-{title:"Part-time assistant",price:"Apply for details",category:"Jobs",location:"Walvis Bay",emoji:"💼"}
+const sampleListings = [
+ {title:"Wireless headphones",price:450,category:"Electronics",location:"Windhoek",emoji:"🎧"},
+ {title:"Modern sneakers",price:650,category:"Fashion",location:"Swakopmund",emoji:"👟"},
+ {title:"Home decoration",price:320,category:"Home",location:"Walvis Bay",emoji:"🪴"},
+ {title:"Graphic design demo",price:200,category:"Services",location:"Windhoek",emoji:"🎨"},
+ {title:"Laptop accessories",price:550,category:"Electronics",location:"Oshakati",emoji:"💻"},
+ {title:"Photography service demo",price:350,category:"Services",location:"Windhoek",emoji:"📸"},
+ {title:"Furniture showcase",price:1200,category:"Home",location:"Rundu",emoji:"🛋️"},
+ {title:"Part-time opportunity demo",price:null,category:"Jobs",location:"Namibia",emoji:"💼"}
 ];
-let selected="All";
-function render(){
-const q=document.getElementById("search").value.toLowerCase();
-const shown=items.filter(x=>(selected==="All"||x.category===selected)&&
-(x.title+" "+x.category+" "+x.location).toLowerCase().includes(q));
-document.getElementById("listings").innerHTML=shown.map(x=>
-`<article class="card"><div class="emoji">${x.emoji}</div><h3>${escapeHTML(x.title)}</h3><p class="price">${escapeHTML(x.price)}</p><small>${escapeHTML(x.category)} · ${escapeHTML(x.location)}</small></article>`
-).join("")||"<p>No matching listings.</p>";
+
+let listings=[...sampleListings];
+let selectedCategory="All";
+
+const container=document.getElementById("listings");
+const search=document.getElementById("search");
+const sort=document.getElementById("sort");
+
+function renderListings(){
+ const query=search.value.trim().toLowerCase();
+
+ let results=listings.filter(item=>{
+   const categoryMatch=selectedCategory==="All"||item.category===selectedCategory;
+   const searchMatch=(item.title+" "+item.category+" "+item.location).toLowerCase().includes(query);
+   return categoryMatch&&searchMatch;
+ });
+
+ if(sort.value==="low") results.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));
+ if(sort.value==="high") results.sort((a,b)=>(b.price??-Infinity)-(a.price??-Infinity));
+
+ container.replaceChildren();
+
+ if(results.length===0){
+   const empty=document.createElement("div");
+   empty.className="empty";
+   empty.textContent="No matching listings. Try another search.";
+   container.appendChild(empty);
+   return;
+ }
+
+ results.forEach(item=>{
+   const card=document.createElement("article");
+   card.className="product";
+
+   const picture=document.createElement("div");
+   picture.className="product-image";
+   picture.textContent=item.emoji;
+
+   const info=document.createElement("div");
+   info.className="product-info";
+
+   const label=document.createElement("span");
+   label.className="label";
+   label.textContent=item.category;
+
+   const heading=document.createElement("h3");
+   heading.textContent=item.title;
+
+   const price=document.createElement("div");
+   price.className="price";
+   price.textContent=item.price===null?"See details":"N$ "+Number(item.price).toLocaleString("en-NA");
+
+   const location=document.createElement("div");
+   location.className="location";
+   location.textContent="📍 "+item.location;
+
+   info.append(label,heading,price,location);
+   card.append(picture,info);
+   container.appendChild(card);
+ });
 }
-function escapeHTML(s){
-return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function filter(category,button){
-selected=category;
-document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-render();
-}
-document.getElementById("listingForm").addEventListener("submit",function(e){
-e.preventDefault();
-items.unshift({
-title:document.getElementById("title").value,
-price:document.getElementById("price").value,
-category:document.getElementById("category").value,
-location:document.getElementById("location").value,
-emoji:"📦"
+
+document.querySelectorAll(".category").forEach(button=>{
+ button.addEventListener("click",()=>{
+   selectedCategory=button.dataset.category;
+   document.querySelectorAll(".category").forEach(item=>item.classList.remove("active"));
+   button.classList.add("active");
+   renderListings();
+ });
 });
-this.reset();
-selected="All";
-document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
-document.querySelector(".categories button").classList.add("active");
-render();
-document.getElementById("message").textContent="Demo listing added successfully!";
+
+search.addEventListener("input",renderListings);
+sort.addEventListener("change",renderListings);
+
+document.getElementById("listingForm").addEventListener("submit",event=>{
+ event.preventDefault();
+
+ const title=document.getElementById("title").value.trim();
+ const price=Number(document.getElementById("price").value);
+ const category=document.getElementById("categoryInput").value;
+ const location=document.getElementById("location").value.trim();
+
+ if(!title||!location||!Number.isFinite(price)||price<0){
+   document.getElementById("formMessage").textContent="Please enter valid listing details.";
+   return;
+ }
+
+ const emojis={
+   Electronics:"💻",Fashion:"👟",Home:"🏠",Services:"🛠️",Jobs:"💼"
+ };
+
+ listings.unshift({title,price,category,location,emoji:emojis[category]});
+
+ selectedCategory="All";
+ search.value="";
+ sort.value="default";
+
+ document.querySelectorAll(".category").forEach(button=>{
+   button.classList.toggle("active",button.dataset.category==="All");
+ });
+
+ renderListings();
+ event.target.reset();
+
+ document.getElementById("formMessage").textContent=
+   "Demo listing added to this browser session!";
+
+ document.getElementById("market").scrollIntoView({behavior:"smooth"});
 });
-render();
+
+document.getElementById("menuBtn").addEventListener("click",()=>{
+ document.getElementById("navLinks").classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+ link.addEventListener("click",()=>{
+   document.getElementById("navLinks").classList.remove("open");
+ });
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+renderListings();
 </script>
+
 </body>
 </html>
+
