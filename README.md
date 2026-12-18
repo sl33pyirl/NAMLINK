@@ -1,2 +1,2 @@
-# Hustlehub
-HustleHub Namibia online marketplace
+# Namlink
+Connects Namibian buyers, sellers and businesses.
