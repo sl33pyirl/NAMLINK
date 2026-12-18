@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>HustleHub Namibia</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#172033}
+header{background:#101827;color:white;padding:22px 18px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:24px;font-weight:800;color:#ff9d27}
+nav a{color:white;text-decoration:none;font-size:13px}
+.hero{padding:45px 20px;background:#17263c;color:white}
+.hero h1{font-size:36px;margin:0 0 12px}
+.hero span{color:#ff9d27}
+.hero p{color:#d4dbea;line-height:1.6}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ccd3df;border-radius:9px;margin:7px 0;font-size:15px}
+button{background:#ff9d27;color:#172033;border:0;padding:13px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
+section{padding:22px 17px}
+h2{font-size:22px}
+.categories{display:flex;gap:9px;flex-wrap:wrap}
+.categories button{background:white;border:1px solid #ddd;padding:10px}
+.categories button.active{background:#17263c;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.card{background:white;border-radius:12px;padding:14px;box-shadow:0 2px 8px #0000000c}
+.card .emoji{font-size:35px}
+.card h3{font-size:16px}
+.price{color:#d97706;font-weight:bold}
+small{color:#687386}
+form{background:white;padding:17px;border-radius:12px}
+footer{background:#101827;color:#ddd;padding:25px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<div class="logo">HustleHub.</div>
+<a href="#market">Marketplace</a>
+<a href="#sell">Sell</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>Your hustle.<br><span>Your marketplace.</span></h1>
+<p>Discover products, services and opportunities across Namibia.</p>
+<button onclick="document.querySelector('#market').scrollIntoView()">Explore marketplace</button>
+</div>
+
+<section id="market">
+<h2>Find what you need</h2>
+<input id="search" placeholder="Search products and services..." oninput="render()">
+<div class="categories" id="categories">
+<button class="active" onclick="filter('All',this)">All</button>
+<button onclick="filter('Electronics',this)">Electronics</button>
+<button onclick="filter('Fashion',this)">Fashion</button>
+<button onclick="filter('Services',this)">Services</button>
+<button onclick="filter('Jobs',this)">Jobs</button>
+</div>
+<h2>Featured listings</h2>
+<div class="grid" id="listings"></div>
+</section>
+
+<section id="sell">
+<h2>List your hustle</h2>
+<p>Showcase your product or service. This demo stores listings only in this browser.</p>
+<form id="listingForm">
+<input id="title" placeholder="Listing title" required>
+<input id="price" placeholder="Price (N$)" required>
+<select id="category">
+<option>Electronics</option><option>Fashion</option>
+<option>Services</option><option>Jobs</option>
+</select>
+<input id="location" placeholder="Town or region" required>
+<textarea id="description" placeholder="Describe your listing"></textarea>
+<button type="submit">Add demo listing</button>
+</form>
+<p id="message"></p>
+</section>
+
+<section id="about">
+<h2>About HustleHub</h2>
+<p>HustleHub Namibia is a marketplace concept designed to connect local sellers, service providers and people looking for opportunities.</p>
+</section>
+
+<footer>
+<div class="logo">HustleHub Namibia</div>
+<p>Your hustle. Your marketplace.</p>
+<small>Demo website. Sample listings are fictional.</small>
+</footer>
+
+<script>
+const items=[
+{title:"Wireless headphones",price:"N$450",category:"Electronics",location:"Windhoek",emoji:"🎧"},
+{title:"Casual sneakers",price:"N$650",category:"Fashion",location:"Swakopmund",emoji:"👟"},
+{title:"Graphic design service",price:"N$200",category:"Services",location:"Windhoek",emoji:"🎨"},
+{title:"Part-time assistant",price:"Apply for details",category:"Jobs",location:"Walvis Bay",emoji:"💼"}
+];
+let selected="All";
+function render(){
+const q=document.getElementById("search").value.toLowerCase();
+const shown=items.filter(x=>(selected==="All"||x.category===selected)&&
+(x.title+" "+x.category+" "+x.location).toLowerCase().includes(q));
+document.getElementById("listings").innerHTML=shown.map(x=>
+`<article class="card"><div class="emoji">${x.emoji}</div><h3>${escapeHTML(x.title)}</h3><p class="price">${escapeHTML(x.price)}</p><small>${escapeHTML(x.category)} · ${escapeHTML(x.location)}</small></article>`
+).join("")||"<p>No matching listings.</p>";
+}
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function filter(category,button){
+selected=category;
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+render();
+}
+document.getElementById("listingForm").addEventListener("submit",function(e){
+e.preventDefault();
+items.unshift({
+title:document.getElementById("title").value,
+price:document.getElementById("price").value,
+category:document.getElementById("category").value,
+location:document.getElementById("location").value,
+emoji:"📦"
+});
+this.reset();
+selected="All";
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+document.querySelector(".categories button").classList.add("active");
+render();
+document.getElementById("message").textContent="Demo listing added successfully!";
+});
+render();
+</script>
+</body>
+</html>
